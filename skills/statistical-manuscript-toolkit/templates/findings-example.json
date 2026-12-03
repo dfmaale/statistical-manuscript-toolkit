@@ -1,0 +1,71 @@
+{
+  "manuscript": {
+    "title": "Doubly Robust Tolerance Regions for Clinical Risk Under Informative Missingness",
+    "short_title": "dr-tolerance",
+    "scope": "Main text (Sections 1-7) and online supplement (Sections S1-S6)",
+    "files": "main.pdf (31 pp.); supplement.pdf (44 pp.; printed page = PDF page + 31)"
+  },
+  "review": {
+    "mode": "qc-audit",
+    "date": "2026-01-15",
+    "recommendation": "Results affected",
+    "summary": "The paper proposes a cross-fitted, doubly robust estimator of a population risk tolerance region under missing-at-random outcomes, proves consistency and asymptotic coverage, and evaluates the region in six simulation regimes and a multi-site ICU cohort.",
+    "assessment": "Most cross-references, captions and shared descriptions agree. One coverage entry in Table 3 is inconsistent with its own standard error, and Theorem 2 relies on a boundedness condition that is stated only in its proof. Both change what the paper reports and should be fixed before submission.",
+    "methods_note": "Passes A1-A5, B1-B3, B6, C and D were run. Text was extracted per page with pdftotext; every equation-level finding was confirmed on a page rendered with pdftoppm; numerical checks were recomputed in Python (qc_checks.py se and rate)."
+  },
+  "findings": [
+    {
+      "id": "Q1", "module": "B", "severity": "Critical", "category": "Numerical Accuracy",
+      "location": "Table 3, regime (iv), Proposed, Coverage column (main p. 18)",
+      "finding": "Coverage is printed as 0.552 (0.010). With R = 500 replications inferred from the rest of the table, an SE of 0.010 corresponds to a rate of 0.949, not 0.552.",
+      "why": "As printed, the table reports severe undercoverage for the proposed method in the small-n regime, which contradicts the text's claim of near-nominal coverage in every regime.",
+      "fix": "Check the simulation output; if the rate is 0.949, correct the cell. If 0.552 is right, correct the SE and revise the claim in Section 6.2."
+    },
+    {
+      "id": "Q2", "module": "A", "severity": "Major", "category": "Consistency (Main–Supplement)",
+      "location": "Section 7.1 (main p. 22) and Section S5.1 (supp. p. 58)",
+      "finding": "The cohort size is 12,418 in the main text and 12,481 in the supplement; the covariate count is 27 in the main text and 29 in the supplement.",
+      "why": "Readers cannot tell which cohort produced the reported results, and the analysis cannot be reproduced.",
+      "fix": "Reconcile both descriptions against the extraction script and use one set of numbers in both files.",
+      "table": {
+        "columns": ["Quantity", "Main text (Sec. 7.1)", "Supplement (Sec. S5.1)"],
+        "rows": [["Cohort size", "12,418", "12,481"], ["Covariates", "27", "29"], ["Outcome prevalence", "8.1%", "8.1%"]]
+      }
+    },
+    {
+      "id": "Q3", "module": "A", "severity": "Minor", "category": "LaTeX & Presentation",
+      "location": "Section 6.3 (main p. 20)",
+      "finding": "The text cites Figures S5-S12, but the supplement's sensitivity figures are numbered S6-S13.",
+      "why": "The cross-reference points readers to the wrong figures.",
+      "fix": "Use `\\ref` labels for supplementary figures, or correct the range to S6-S13."
+    },
+    {
+      "id": "P1", "module": "D", "severity": "Gap", "category": "Theory & Proofs",
+      "location": "Theorem 2 (main p. 12) and its proof, step (S.14) (supp. p. 37)",
+      "finding": "The proof bounds the inverse-probability weights by 1/ε, which needs the positivity condition of Assumption 1. Theorem 2 lists only Assumptions 2-4.",
+      "why": "As stated, Theorem 2 claims coverage without positivity, which the argument does not support.",
+      "fix": "Add Assumption 1 to the statement of Theorem 2, and discuss its plausibility for the ICU cohort in Section 7."
+    }
+  ],
+  "checklist": [
+    {"item": "A1 Cross-references resolved", "result": "Partial", "ids": ["Q3"], "comment": "74 references resolved; one range off by one."},
+    {"item": "A2 Statement versus proof", "result": "Fail", "ids": ["P1"], "comment": ""},
+    {"item": "A3 One-to-one displays", "result": "Pass", "ids": [], "comment": "Captions of Figures S1-S4 match Table 2."},
+    {"item": "A5 Shared descriptions", "result": "Fail", "ids": ["Q2"], "comment": ""},
+    {"item": "B2 Standard error against rate", "result": "Fail", "ids": ["Q1"], "comment": "R inferred as 500."},
+    {"item": "B3 Convergence rate", "result": "Pass", "ids": [], "comment": "Fitted exponent -0.49 (theory -0.5)."},
+    {"item": "C Journal-structure checks", "result": "Pass", "ids": [], "comment": "Data analysis is 29% of main-text pages."}
+  ],
+  "verified": [
+    "All 74 main-to-supplement cross-references resolve except the range in Q3.",
+    "All 48 shared cells of Table 2 and Table S4 agree digit for digit.",
+    "Identity (S.9) verified by substitution.",
+    "The n^(-1/2) rate of Theorem 1 reproduced from Table 4 (fitted exponent -0.49).",
+    "Searched both files for 'sensitivity', 'tipping point' and 'MNAR': the sensitivity analysis in Section 6.3 is present and covers the stated range of Γ."
+  ],
+  "priority": [
+    "Q1: correct the coverage entry in Table 3 and recheck every coverage claim in Section 6.",
+    "P1: add positivity to Theorem 2.",
+    "Q2: reconcile the cohort description between main text and supplement."
+  ]
+}

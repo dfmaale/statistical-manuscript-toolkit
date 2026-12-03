@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+\definecolor{codebg}{RGB}{246,247,249}
+\definecolor{rule}{RGB}{200,204,210}
+\definecolor{accent}{RGB}{31,58,96}
+\definecolor{block}{RGB}{150,40,40}
+
+\lstset{basicstyle=\ttfamily\footnotesize, backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{rule}, breaklines=true, columns=fullflexible,
+  keepspaces=true, xleftmargin=4pt, xrightmargin=4pt, aboveskip=6pt, belowskip=6pt,
+  postbreak=\mbox{\textcolor{gray}{$\hookrightarrow$}\space}}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\setlist{itemsep=2pt, topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small [SHORT TITLE] --- pre-submission audit}
+\rhead{\small [DATE]}
+\cfoot{\small\thepage}
+
+\newcommand{\issue}[2]{\subsection*{\textcolor{block}{#1}\quad #2}}
+\newcommand{\ok}{\textcolor{ForestGreen}{\checkmark}}
+\newcommand{\no}{\textcolor{block}{$\times$}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{accent} Pre-Submission Audit}\\[6pt]
+{\large\emph{[MANUSCRIPT TITLE]}}\\[8pt]
+{\normalsize [AUTHORS] \quad$\cdot$\quad Target: \emph{[JOURNAL]}}\\[2pt]
+{\small Audit prepared [DATE] with the \texttt{statistical-manuscript-toolkit} pre-submission protocol (Stages 0--6)}
+\end{center}
+
+\begin{tcolorbox}[colback=accent!5,colframe=accent,boxrule=0.6pt,arc=2pt]
+\textbf{\large Overall readiness: [SCORE]/10}\par\smallskip
+[Three-sentence Action Editor summary.]
+\end{tcolorbox}
+
+\section*{Scope and Verification}
+\textbf{What was audited.} [File, line count, where each input came from.]
+
+\textbf{Build.} [Compile result, undefined references or citations, overfull boxes.]
+
+\textbf{Numbers recomputed independently.} [Each value, and whether it matched.]
+
+\section{Blocking Issues (Must Fix Before Submission)}
+Ordered by severity. Each issue gives its location, why a reviewer would object, and a patch.
+
+\issue{B1}{[Title] (lines [a--b])}
+\textbf{Why a reviewer objects.} [Reason.]
+
+\textbf{Fix.} [Instruction.]
+\begin{lstlisting}[language={[LaTeX]TeX}]
+[Patch that compiled in main_audit_patched.tex]
+\end{lstlisting}
+
+\section{Stage Findings}
+
+\subsection*{Stage 1: The Five Core Statistical Questions}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} c >{\raggedright\arraybackslash}X@{}}
+\toprule
+Question & & Finding \\
+\midrule
+Estimand & \ok & [Finding] \\
+Assumptions & \ok & [Finding] \\
+Consistency & \no & [Finding] \\
+Limiting distribution, finite-sample bounds & \ok & [Finding] \\
+Uncertainty quantification & \ok & [Finding] \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Stage 2: Efficiency and Overclaiming}
+[Findings, with each OVERCLAIMED item and its rewording.]
+
+\subsection*{Stage 3: Theory-to-Experiment and Stress Tests}
+[Regime coverage, adapted to the method; results without an experiment.]
+
+\subsection*{Stage 4: Contributions Against Evidence}
+{\small\begin{tabularx}{\textwidth}{@{}c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+\# & Claim & Formal result & Evidence & Status \\
+\midrule
+1 & [Claim] & [Result] & [Evidence] & VERIFIED \\
+\bottomrule
+\end{tabularx}}
+
+\subsection*{Stage 5: Pre-Submission Checklist}
+[Passing, partial, and failing items; failure modes that apply to this method.]
+
+\section{Verified as Correct}
+\begin{itemize}
+\item [Check that passed, specific enough to show it was done.]
+\end{itemize}
+
+\section{Minor and Editorial Improvements}
+
+\subsection*{Bibliography and build}
+\begin{itemize}
+\item [Item]
+\end{itemize}
+
+\end{document}

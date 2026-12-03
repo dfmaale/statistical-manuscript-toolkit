@@ -1,0 +1,329 @@
+\documentclass[twoside,11pt]{article}
+% Official JMLR style (github.com/JmlrOrg/jmlr-style-file): do not override
+% margins, fonts, or spacing. jmlr2e already loads epsfig, amssymb, natbib,
+% graphicx, and hyperref; load any additional packages after it.
+\usepackage{jmlr2e}
+\usepackage{amsmath, mathtools}
+\usepackage{algorithm, algorithmic}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{lastpage}
+
+% Standardized notation macros (not provided by jmlr2e)
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Pn}{\mathbb{P}_n}
+\newcommand{\Gn}{\mathbb{G}_n}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\indep}{\perp\!\!\!\perp}
+
+% jmlr2e defines theorem, lemma, proposition, remark, corollary, definition,
+% conjecture, axiom, example, and proof -- but NOT assumption.
+\newtheorem{assumption}{Assumption}
+
+% Heading arguments: {volume}{year}{pages}{submitted}{published}{paper-id}{all authors' full names}
+\jmlrheading{1}{2026}{1-\pageref{LastPage}}{11/26}{--/--}{paper-id}{First Author and Second Author}
+% Short headings: {Title-Case Running Title}{last names, "and" before the last}
+\ShortHeadings{Short Running Title}{Author and Author}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Full Manuscript Title: Descriptive and Precise Without Hype}
+
+\author{\name First Author \email first.author@university.edu \\
+       \addr Department of Statistics and Data Science\\
+       University Name\\
+       City, State ZIP, USA
+       \AND
+       \name Second Author \email second.author@university.edu \\
+       \addr Department of Biostatistics\\
+       University Name\\
+       City, State ZIP, USA}
+
+\editor{Editor Name}
+
+\maketitle
+
+\begin{abstract}% keep this % (prevents an extra indent)
+State the domain or statistical problem in one to two sentences. Identify the specific methodological and inferential bottleneck in existing approaches. Introduce the proposed estimator, region, or framework and summarize its identifiability and theoretical guarantees. Summarize the theory-mapped simulation stress tests, sensitivity analyses, and real-world validation results without citations or complex notation.
+\end{abstract}
+
+\begin{keywords}
+% House rule: capitalized, semicolon-separated. JMLR's own checklist asks for
+% lowercase, comma-separated keywords -- confirm before the final submission.
+Statistical methodology; Identifiability; Semiparametric inference; Missing data; Uncertainty quantification
+\end{keywords}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+Motivate the statistical and applied problem. Explain why standard methods fail under realistic complications (e.g., informative missingness, distribution shift, uncalibrated uncertainty sets).
+
+Our contributions are fourfold:
+\begin{enumerate}
+\item \textbf{We introduce} [name of method/estimator/tolerance region] to estimate [target quantity] under [problem setting] (Sections~\ref{sec:setup} and~\ref{sec:method}).
+\item \textbf{We establish} sufficient conditions for nonparametric identifiability under [missingness/causal mechanism] (Section~\ref{sec:identifiability}, Proposition~\ref{prop:identifiability}).
+\item \textbf{We establish} [only what is proven: consistency, a regular asymptotically linear representation, semiparametric efficiency, and/or finite-sample coverage or error guarantees] (Sections~\ref{sec:theory}--\ref{sec:inference}, Theorems~\ref{thm:consistency}--\ref{thm:finite_sample}).
+\item \textbf{We demonstrate} finite-sample coverage across theory-mapped stress tests, sensitivity to assumption violations, and clinical utility on synthetic benchmarks and [real-world data set] (Sections~\ref{sec:simulations}--\ref{sec:application}).
+\end{enumerate}
+
+\subsection{Notation}
+\label{sec:notation}
+Let $\Prob \in \mathcal{P}$ denote the true full-data distribution and $\Prob_{\mathrm{obs}}$ the observed-data distribution. Population targets and true nuisance functions carry subscript ${0}$ (e.g., $\theta_0$, $\mathcal{R}_0$, $\Psi(\Prob)$, $\eta_0$), whereas finite-sample estimators carry a hat and subscript $n$ (e.g., $\hat{\theta}_n$, $\hat{\mathcal{R}}_n$, $\hat{\eta}_n$). Let $\Pn = n^{-1}\sum_{i=1}^n \delta_{O_i}$ denote the empirical measure, $\Gn = \sqrt{n}(\Pn - \Prob)$ the empirical process, $\Sigma$ the asymptotic covariance matrix, $\varphi$ an influence function, $\|f\|_{L_2(\Prob)} = (\E[f(O)^2])^{1/2}$, and $\xrightarrow{p}$ and $\xrightarrow{d}$ convergence in probability and in distribution, respectively.
+
+% ==============================================================================
+\section{Related Work}
+\label{sec:related}
+% ==============================================================================
+% Open with substantive content, never a roadmap sentence (house rule), so the
+% section heading is not stacked directly on a subsection heading (JMLR rule).
+State in one or two sentences the capability that no existing method provides in this setting, with citations.
+
+\subsection{Theoretical Gap}
+Contrast prior convergence rates, regularity conditions, efficiency bounds, and nonasymptotic guarantees.
+
+\subsection{Methodological Gap}
+Contrast prior estimators and algorithms. Highlight structural limitations (e.g., parametric model misspecification, inability to handle joint missingness and distribution shift).
+
+\subsection{Inference Gap}
+Identify prior approaches that estimate point targets well but fail to provide valid uncertainty quantification, Neyman-orthogonal scores, or finite-sample coverage guarantees.
+
+\subsection{Empirical and Practical Gap}
+Highlight gaps in prior empirical evaluations (e.g., lack of calibration diagnostics, coverage stress tests, sensitivity analyses under mechanism violations, or leakage-free external validation).
+
+% ==============================================================================
+\section{Statistical Setup and Target Estimand}
+\label{sec:setup}
+% ==============================================================================
+\begin{definition}[Target Estimand / Region]
+\label{def:estimand}
+Define the population estimand $\theta_0 = \Psi(\Prob)$ (or target risk tolerance region $\mathcal{R}_0$) explicitly in terms of the full-data distribution $\Prob \in \mathcal{P}$, independent of any estimation procedure.
+\end{definition}
+
+% ==============================================================================
+\section{Identifiability}
+\label{sec:identifiability}
+% ==============================================================================
+\begin{assumption}[Positivity / Overlap]
+\label{assump:positivity}
+State the exact support or propensity bound (e.g., $\Prob(R = \mathbf{1} \mid X = x) \ge \epsilon$ almost surely for some $\epsilon > 0$) and justify its plausibility in the target domain.
+\end{assumption}
+
+\begin{assumption}[Missingness / Structural Mechanism]
+\label{assump:mechanism}
+State the conditional independence or structural identifying assumption (e.g., missing at random, $R \indep Y \mid X$).
+\end{assumption}
+
+\begin{proposition}[Identifiability]
+\label{prop:identifiability}
+Under Assumptions~\ref{assump:positivity} and~\ref{assump:mechanism}, the target estimand $\theta_0$ in Definition~\ref{def:estimand} is a unique functional of the observed-data distribution $\Prob_{\mathrm{obs}}$:
+\begin{equation}
+\label{eq:id_formula}
+\theta_0 = \E_{\mathrm{obs}}\bigl[ m(O; \eta_0) \bigr],
+\end{equation}
+where $O$ denotes an observed unit, $\eta_0$ the nuisance functions, and $m$ the identifying map.
+\end{proposition}
+
+% ==============================================================================
+\section{Estimator and Region Construction}
+\label{sec:method}
+% ==============================================================================
+Define the cross-fitted estimator $\hat{\theta}_n$ of the identified functional in Equation~\ref{eq:id_formula}, the Neyman-orthogonal score $\psi(O; \theta, \eta)$, and the nuisance learning strategy; Algorithm~\ref{alg:main} summarizes the procedure.
+
+\begin{algorithm}[t]
+\caption{Cross-Fitted Semiparametric Estimation and Uncertainty Procedure}
+\label{alg:main}
+\begin{algorithmic}
+\STATE \textbf{Input:} Observed data set $\mathcal{D}_n = \{O_i\}_{i=1}^n$, level $\alpha \in (0,1)$, number of folds $K$.
+\STATE Partition $\{1, \dots, n\}$ into $K$ disjoint folds $\{\mathcal{I}_k\}_{k=1}^K$.
+\FOR{$k = 1$ \TO $K$}
+\STATE Fit nuisance estimators $\hat{\eta}^{(-k)}$ on $\{O_i : i \notin \mathcal{I}_k\}$.
+\STATE Evaluate the score $\psi(O_i; \theta, \hat{\eta}^{(-k)})$ for $i \in \mathcal{I}_k$.
+\ENDFOR
+\STATE Solve $n^{-1}\sum_{k=1}^K \sum_{i \in \mathcal{I}_k} \psi(O_i; \hat{\theta}_n, \hat{\eta}^{(-k)}) = 0$ for $\hat{\theta}_n$.
+\STATE Compute $\hat{\Sigma}_n$ and the region $\mathcal{C}_{n,1-\alpha}$ (Section~\ref{sec:inference}).
+\STATE \textbf{Output:} $\hat{\theta}_n$ and the $(1-\alpha)$ confidence or tolerance region $\mathcal{C}_{n,1-\alpha}$.
+\end{algorithmic}
+\end{algorithm}
+
+% ==============================================================================
+\section{Asymptotic Theory, Efficiency, and Finite-Sample Guarantees}
+\label{sec:theory}
+% ==============================================================================
+State the regularity and nuisance rate conditions as numbered assumptions (Assumption 3 onward).
+
+\begin{theorem}[Consistency and Double Robustness]
+\label{thm:consistency}
+Suppose that at least one component of the nuisance tuple $\hat{\eta}_n = (\hat{\mu}_n, \hat{\pi}_n)$ is consistent in $L_2(\Prob)$ and that Assumptions~\ref{assump:positivity} and~\ref{assump:mechanism} hold. Then $\hat{\theta}_n \xrightarrow{p} \theta_0$ as $n \to \infty$.
+\end{theorem}
+
+% Keep the efficiency sentence (and "Efficiency" in the title) ONLY if proven:
+% see the Semiparametric Efficiency Checklist.
+\begin{theorem}[Asymptotic Linearity and Normality]
+\label{thm:asymptotics}
+Suppose that both nuisance estimators are consistent in $L_2(\Prob)$, that the product-rate condition $\|\hat{\mu}_n - \mu_0\|_{L_2(\Prob)} \, \|\hat{\pi}_n - \pi_0\|_{L_2(\Prob)} = o_p(n^{-1/2})$ holds, and that Assumptions~\ref{assump:positivity} and~\ref{assump:mechanism} hold. Then $\hat{\theta}_n$ is regular and asymptotically linear with influence function $\varphi(\cdot\,; \theta_0, \eta_0)$, written $\varphi$ below:
+\begin{equation}
+\label{eq:ral_clt}
+\sqrt{n}(\hat{\theta}_n - \theta_0) = \Gn \varphi + o_p(1) \xrightarrow{d} \mathcal{N}(0, \Sigma), \qquad \Sigma = \E\bigl[\varphi(O)\varphi(O)^\top\bigr].
+\end{equation}
+Moreover, $\varphi = \varphi_{\mathrm{eff}}$, the efficient influence function of $\Psi$ in $\mathcal{P}$, so $\Sigma$ attains the semiparametric efficiency bound $\Sigma_{\mathrm{eff}}$.
+\end{theorem}
+
+\begin{theorem}[Finite-Sample Concentration and Coverage Guarantee]
+\label{thm:finite_sample}
+Under [sub-Gaussian tail and boundedness conditions], for any $\delta \in (0,1)$ and $n \ge N_0(\delta)$, with probability at least ${1 - \delta}$,
+\begin{equation}
+\label{eq:finite_bound}
+\|\hat{\theta}_n - \theta_0\|_2 \le C_1 \sqrt{\frac{\log(1/\delta)}{n}} + \mathcal{E}_{\mathrm{nuis}}(n, \delta),
+\end{equation}
+and the coverage error satisfies $\bigl|\Prob(\theta_0 \in \mathcal{C}_{n,1-\alpha}) - (1 - \alpha)\bigr| \le \Delta_n$ for an explicit sequence $\Delta_n \to 0$.
+\end{theorem}
+
+\emph{Proof sketch.} Give a one- to two-paragraph intuition for how Neyman orthogonality and cross-fitting remove first-order nuisance bias, yielding Equation~\ref{eq:ral_clt}, and how [the concentration argument] yields Equation~\ref{eq:finite_bound}. Complete proofs are in Appendix~\ref{app:proofs}; efficiency derivations, if claimed, are in Appendix~\ref{app:eif}.
+
+% ==============================================================================
+\section{Confidence Region and Practical Inference Construction}
+\label{sec:inference}
+% ==============================================================================
+Detail the explicit construction of the $(1-\alpha)$ confidence region or risk tolerance region $\mathcal{C}_{n, 1-\alpha}$ implied by Equation~\ref{eq:ral_clt}, the empirical influence-function covariance estimator $\hat{\Sigma}_n = \Pn[\hat{\varphi}\hat{\varphi}^\top]$, simultaneous bands and multiplicity handling, and finite-sample degrees-of-freedom or multiplier adjustments.
+
+% ==============================================================================
+\section{Simulation Studies and Coverage Stress Tests}
+\label{sec:simulations}
+% ==============================================================================
+Describe the data-generating mechanisms, estimands, compared methods, performance measures, and the number of Monte Carlo replications $R$ and seeds used throughout.
+
+\subsection{Theory-to-Experiment Mapping}
+Table~\ref{tab:theory_exp_map} pairs every theoretical claim with the experiments that test it, and every experiment with the claim it tests.
+
+\begin{table}[t]
+\centering
+\caption{Theory-to-experiment mapping. Each theoretical result is paired with the simulation experiment, stress-test regimes, and metrics that test it.}
+\label{tab:theory_exp_map}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Theoretical result & Experiment & Regimes & Metrics \\
+\midrule
+Theorem~\ref{thm:consistency} (consistency, double robustness) & Increasing $n$ & (i)--(iii) & Bias, RMSE \\
+Theorem~\ref{thm:asymptotics} (RAL representation, efficiency) & Variance comparison & (i), (ii) & Standard-error ratio, relative efficiency, width \\
+Theorem~\ref{thm:finite_sample} (finite-sample coverage) & Coverage stress tests & (iv)--(vi) & Empirical coverage, undercoverage rate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Six-Regime Coverage Stress Tests}
+Table~\ref{tab:sim_results} reports bias, RMSE, empirical coverage (nominal 95\%), and mean interval or region width across all six regimes.
+
+\begin{table}[t]
+\centering
+\caption{Coverage stress-test results. Bias, RMSE, empirical coverage (nominal 0.95), and mean interval width across six regimes from $R$ Monte Carlo replications; Monte Carlo standard errors in parentheses.}
+\label{tab:sim_results}
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Regime & Method & Bias & RMSE & Coverage & Width \\
+\midrule
+\multirow{2}{*}{(i) Correct specification} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\midrule
+\multirow{2}{*}{(ii) Mild misspecification} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\midrule
+\multirow{2}{*}{(iii) Severe misspecification} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\midrule
+\multirow{2}{*}{(iv) Small sample size $n$} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\midrule
+\multirow{2}{*}{(v) High dimension $d$} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\midrule
+\multirow{2}{*}{(vi) Distribution shift} & Baseline & -- & -- & -- (--) & -- \\
+ & Proposed & -- & -- & -- (--) & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Sensitivity Analyses}
+\label{sec:sensitivity}
+% ==============================================================================
+Systematically vary departure parameters from the identifying assumptions (e.g., an MNAR selection-bias parameter $\Gamma$ or unmeasured confounding) to quantify breakdown points and report sensitivity intervals.
+
+% ==============================================================================
+\section{Real-World Application and Reproducibility}
+\label{sec:application}
+% ==============================================================================
+State the scientific question the application answers and the data source.
+
+\subsection{Cohort Construction and Empirical Validation}
+Describe cohort construction, inclusion/exclusion criteria, leakage-free splitting (e.g., temporal or hospital-site splits), and baseline tuning. Report discrimination metrics, calibration diagnostics (calibration slope and intercept, ECE, Brier score), subgroup results, and uncertainty region widths.
+
+\subsection{Reproducibility and Computational Environment}
+\begin{itemize}
+\item \textbf{Code and version lock:} Source code, environment lockfiles (\texttt{environment.yml}, \texttt{requirements.txt}, or \texttt{renv.lock}), and scripts that reproduce every figure and table are available at \url{https://github.com/account/repo} (archived at [DOI]).
+\item \textbf{Data availability:} State the data set version, the credentialing or access protocol (e.g., PhysioNet MIMIC-IV), and the cohort extraction scripts.
+\item \textbf{Compute budget and runtime:} State hardware specifications (CPU/GPU, RAM) and wall-clock runtime comparisons across methods.
+\item \textbf{Random seed protocol:} State the PRNG seeds and replication counts used for data splits, cross-fitting, and Monte Carlo experiments.
+\end{itemize}
+
+% ==============================================================================
+\section{Discussion and Failure Modes}
+\label{sec:discussion}
+% ==============================================================================
+State the main finding and its practical implication in two or three sentences.
+
+\subsection{Failure Modes and Boundary Conditions}
+Theoretical guarantees and finite-sample coverage degrade under the following conditions:
+\begin{itemize}
+\item \textbf{Positivity violations:} Near-zero observation propensities inflate inverse-probability weights and variance.
+\item \textbf{Extreme sparsity and high dimension:} When $s \log d \gtrsim \sqrt{n}$, sparse nuisance estimators no longer attain $o_p(n^{-1/4})$ rates.
+\item \textbf{Heavy-tailed outcomes:} Violated sub-Gaussian moment conditions degrade finite-sample concentration.
+\item \textbf{Dense missingness:} Compounding missingness patterns reduce the effective sample size.
+\item \textbf{Covariate shift beyond overlap:} Target-domain support extends outside the source-domain support.
+\item \textbf{Weak nuisance learners:} Slow nonparametric rates prevent the remainder terms from being asymptotically negligible.
+\end{itemize}
+
+\subsection{Future Directions}
+Outline concrete methodological extensions tied to the failure modes above.
+
+\acks{We thank [collaborators/funding agencies] for helpful discussions and support.}
+
+% ==============================================================================
+\appendix
+\section{Proofs of Main Theoretical Results}
+\label{app:proofs}
+% ==============================================================================
+\begin{proof}[of Proposition~\ref{prop:identifiability}]
+Complete step-by-step derivation here.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:consistency}]
+Complete step-by-step derivation here.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:asymptotics}]
+Complete step-by-step derivation here.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:finite_sample}]
+Complete step-by-step derivation here.
+\end{proof}
+
+\section{Semiparametric Efficiency and Influence Function Derivations}
+\label{app:eif}
+Include pathwise derivative calculations, the tangent space characterization, the efficiency bound, and verification of Neyman orthogonality.
+
+\section{Additional Experimental Details and Hyperparameter Grids}
+\label{app:exp_details}
+Include baseline hyperparameter search spaces, sensitivity tables, and CONSORT/STROBE cohort flow diagrams.
+
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,14 @@
+{
+  "name": "statistical-manuscript-toolkit",
+  "displayName": "Statistical Manuscript Toolkit",
+  "description": "Design, draft, review, QC-audit and respond to reviewers for statistics, biostatistics and statistical ML manuscripts (JMLR, Statistics in Medicine, Biometrics, JASA).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Faustus Domebale Maale",
+    "url": "https://github.com/dfmaale"
+  },
+  "homepage": "https://github.com/dfmaale/statistical-manuscript-toolkit",
+  "repository": "https://github.com/dfmaale/statistical-manuscript-toolkit",
+  "license": "MIT",
+  "keywords": ["statistics", "biostatistics", "manuscript", "peer review", "LaTeX", "JMLR", "JASA", "simulation", "reproducibility"]
+}

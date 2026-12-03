@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "dfmaale-skills",
+  "description": "Skills for writing, reviewing and quality-checking statistical methodology manuscripts.",
+  "owner": {
+    "name": "Faustus Domebale Maale",
+    "url": "https://github.com/dfmaale"
+  },
+  "plugins": [
+    {
+      "name": "statistical-manuscript-toolkit",
+      "source": "./",
+      "description": "Design, draft, review, QC-audit and respond to reviewers for statistics, biostatistics and statistical ML manuscripts (JMLR, Statistics in Medicine, Biometrics, JASA).",
+      "category": "research",
+      "tags": ["statistics", "biostatistics", "manuscript", "peer-review", "latex", "jmlr", "jasa"]
+    }
+  ]
+}
